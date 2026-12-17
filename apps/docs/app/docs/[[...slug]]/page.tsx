@@ -10,6 +10,7 @@ import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getMDXComponents } from "@/components/mdx";
+import { footerItems } from "@/lib/slim-page-tree";
 import sources from "@/content/sources.json";
 import { gitConfig } from "@/lib/shared";
 import { getPageMarkdownUrl, source } from "@/lib/source";
@@ -24,7 +25,8 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
   const sourceFile = (sources as Record<string, string>)[page.path];
 
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full}>
+    // the layout's tree has no page descriptions, so the footer gets its neighbours from the full tree
+    <DocsPage toc={page.data.toc} full={page.data.full} footer={{ items: footerItems(source.getPageTree(), page.url) }}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
       <div className="flex flex-row items-center gap-2 border-b pb-6">
